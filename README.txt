@@ -1,1 +1,1 @@
-Consulte README.md e GUIA_GITHUB.md. Versao 0.1.0.
+Consulte README.md. Versao 0.1.0.

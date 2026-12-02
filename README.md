@@ -1,6 +1,6 @@
 # UTSUTSU — CAMEMORI
 
-Versão inicial **0.1.0**. E-commerce de portfólio da marca de streetwear CAMEMORI, com direção editorial escura inspirada na estrutura GAZU.
+Versão inicial **0.1.0**. E-commerce de portfólio da marca de streetwear CAMEMORI, com direção editorial escura.
 
 ## Tecnologias e arquitetura
 HTML5, CSS3, JavaScript ES6 com módulos e Vite. Supabase JS para autenticação/PostgreSQL; GSAP/ScrollTrigger e Lenis para animações com suporte a movimento reduzido. Sem React, TypeScript ou framework de interface.
