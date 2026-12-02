@@ -52,8 +52,3 @@ Home: index.html e css/home.css. Conteúdo: js/data/storefront.js. Logo oficial:
 
 npm run images:optimize gera WebP mantendo os originais e atualiza o mapa de compatibilidade. As 17 imagens convertidas passaram de 36,2 MB para 1,9 MB. Logos não foram alterados. Fotografias de campanha são conceituais; confirme os direitos antes da divulgação pública.
 
-## Publicação
-O projeto é uma aplicação multipágina estática construída com Vite. Para publicar na Vercel, use `npm run build` como comando de build e `dist` como diretório de saída. Configure `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY` nas variáveis de ambiente da Vercel antes de publicar se quiser ativar Auth e catálogo remoto. Depois, cadastre o domínio `*.vercel.app` em Authentication / URL Configuration no Supabase, incluindo `/auth-callback.html` e `/reset-password.html`. O passo a passo está em GUIA_GITHUB.md.
-
-## GitHub
-Veja GUIA_GITHUB.md. A versão anterior permanece em pasta separada. Nenhum commit ou envio ao GitHub foi feito nesta finalização.
