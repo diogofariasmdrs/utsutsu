@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#080808" />
+    <meta
+      name="description"
+      content="UTSUTSU — a loja da CAMEMORI. Streetwear japonês independente."
+    />
+    <title>UTSUTSU — CAMEMORI</title>
+  </head>
+  <body data-page="admin">
+    <a class="skip-link" href="#content">Pular para o conteúdo</a>
+    <div id="site-header"></div>
+    <main id="content" class="page admin">
+      <div class="page-heading">
+        <span class="eyebrow">UTSUTSU / ADMIN</span>
+        <h1>Ateliê digital.</h1>
+      </div>
+      <p id="admin-status" role="status">Verificando acesso…</p>
+      <div id="admin-content" hidden>
+        <div class="admin-tabs" role="group" aria-label="Tabela">
+          <button data-table="products" aria-pressed="true">products</button
+          ><button data-table="variants" aria-pressed="false">variants</button
+          ><button data-table="collections" aria-pressed="false">
+            collections</button
+          ><button data-table="orders" aria-pressed="false">orders</button>
+        </div>
+        <button class="primary" id="admin-new">Cadastrar registro</button>
+        <div id="admin-list"></div>
+        <form id="admin-form" class="admin-form" hidden>
+          <label
+            >Dados do registro<textarea
+              name="json"
+              rows="18"
+              required
+            ></textarea>
+          </label>
+          <div data-admin-writes>
+            <label
+              >Enviar imagem<input
+                name="image"
+                type="file"
+                accept="image/*" /></label
+            ><button class="primary" type="submit">Salvar</button>
+          </div>
+          <button type="button" class="admin-close" id="admin-close">
+            Fechar
+          </button>
+        </form>
+      </div>
+    </main>
+    <div id="site-footer"></div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <noscript
+      ><p>
+        Ative o JavaScript para carregar o catálogo, a sacola e os recursos de
+        conta.
+      </p></noscript
+    >
+    <script type="module" src="/js/entry.js"></script>
+  </body>
+</html>

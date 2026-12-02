@@ -1,0 +1,1 @@
+Home migrada para Vanilla 0.1.0. Consulte README.md. Estrutura em index.html, configuracao em js/data/storefront.js, estilos em css/home.css.

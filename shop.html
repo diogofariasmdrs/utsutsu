@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#080808" />
+    <meta
+      name="description"
+      content="UTSUTSU — a loja da CAMEMORI. Streetwear japonês independente."
+    />
+    <title>UTSUTSU — CAMEMORI</title>
+  </head>
+  <body data-page="shop">
+    <a class="skip-link" href="#content">Pular para o conteúdo</a>
+    <div id="site-header"></div>
+    <main id="content" class="page shop-page">
+      <div class="page-heading">
+        <span class="eyebrow">CAMEMORI</span>
+        <h1>Peças para estar presente.</h1>
+        <p>Cortes amplos. Gestos simples. Um outro ritmo.</p>
+      </div>
+      <form id="shop-filters">
+        <div class="catalog-toolbar">
+          <input type="hidden" name="category" value="Todas" />
+          <div class="category-tabs" role="group" aria-label="Categoria">
+            <button type="button" data-category="Todas" aria-pressed="true">
+              Todas</button
+            ><button
+              type="button"
+              data-category="Blusas"
+              aria-pressed="false"
+            >
+              Blusas</button
+            ><button
+              type="button"
+              data-category="Jaquetas"
+              aria-pressed="false"
+            >
+              Jaquetas
+            </button>
+          </div>
+          <label class="search"
+            ><span class="sr-only">Buscar peças</span
+            ><input name="query" type="search" placeholder="Buscar uma peça"
+          /></label>
+        </div>
+        <div class="filters">
+          <label
+            >Tamanho
+            <select name="size">
+              <option>Todos</option>
+              <option>P</option>
+              <option>M</option>
+              <option>G</option>
+              <option>GG</option>
+              <option>U</option>
+            </select></label
+          ><label
+            >Até R$
+            <input
+              name="max"
+              type="number"
+              min="0"
+              placeholder="Sem limite" /></label
+          ><label
+            >Ordenar
+            <select name="sort">
+              <option value="featured">Seleção CAMEMORI</option>
+              <option value="low">Menor preço</option>
+              <option value="high">Maior preço</option>
+            </select></label
+          ><span id="result-count" role="status"></span>
+        </div>
+      </form>
+      <div id="shop-results"></div>
+      <p class="catalog-note">
+        Coleção conceitual. Modelos, composição, estoque e preços de
+        demonstração.
+      </p>
+    </main>
+    <div id="site-footer"></div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <noscript
+      ><p>
+        Ative o JavaScript para carregar o catálogo, a sacola e os recursos de
+        conta.
+      </p></noscript
+    >
+    <script type="module" src="/js/entry.js"></script>
+  </body>
+</html>

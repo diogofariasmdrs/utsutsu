@@ -1,0 +1,110 @@
+UTSUTSU — POSTGRESQL / SQL
+
+O QUE FOI INTEGRADO
+O site usa PostgreSQL do Supabase. CREATE TABLE, INSERT INTO, SELECT, UPDATE e
+DELETE são SQL normal, executados no SQL Editor, no psql ou em um cliente PostgreSQL.
+O navegador acessa essas mesmas tabelas pela Data API oficial do Supabase, com RLS.
+Não existe senha de banco ou endpoint que aceite SQL arbitrário no frontend.
+
+COMO ATIVAR EM UM PROJETO NOVO
+1. Crie ou selecione seu projeto Supabase.
+2. No SQL Editor, execute supabase/migrations/001_store.sql uma vez.
+3. Execute supabase/migrations/002_catalog_interface.sql.
+4. Execute supabase/seed.sql para inserir a coleção demonstrativa e suas variantes.
+5. Preencha .env.local com VITE_SUPABASE_URL e VITE_SUPABASE_ANON_KEY.
+6. Reinicie o Vite. Para o site hospedado, gere e publique um novo build.
+7. Atualize o navegador. A home, o catálogo, os produtos, os filtros e o carrinho
+   passam a usar os dados retornados pelo PostgreSQL.
+
+SE JÁ APLICOU A VERSÃO ANTIGA
+Não repita 001_store.sql: ela cria as tabelas iniciais. Aplique somente 002 e depois
+seed.sql se desejar os produtos demonstrativos. A migração 002 acrescenta campos e
+índices; não apaga registros. Seed usa ON CONFLICT DO NOTHING para preservar os
+valores existentes. Produtos antigos precisam de kind, imagens por cor e variantes.
+Não execute as migrações em um banco com estrutura diferente sem revisar o esquema.
+
+ARQUIVOS
+supabase/migrations/001_store.sql  — CREATE TABLE, relacionamentos e permissões RLS.
+supabase/migrations/002_catalog_interface.sql — campos usados pela vitrine e grants.
+supabase/seed.sql — INSERT INTO com os quatro produtos e 16 variantes do catálogo atual.
+supabase/examples/crud.sql — SELECT, JOIN, CREATE, INSERT, UPDATE e DELETE comentados.
+scripts/generate-seed.mjs — gera o seed a partir do catálogo local, sem conectar ao banco.
+js/services/catalog.js — consulta as tabelas e adapta os resultados para a interface.
+js/store/catalog.js — carregamento, erro, nova tentativa e origem dos produtos.
+
+TABELAS E RELAÇÕES
+collections 1 -> N products 1 -> N variants
+products: nome, slug, categoria, preço em centavos, imagens por cor e texto editorial.
+variants: combinação única de product_id + color + size; estoque por combinação.
+orders: usuário, status, valor e retrato dos itens. Somente leitura pela loja.
+favorites: estrutura já existente para favoritos por usuário; a interface desta
+versão preserva favoritos no navegador, sem prometer sincronização na conta.
+admin_roles: lista de usuários autorizados a alterar o catálogo via painel Admin.
+auth.users: usuários geridos pelo Supabase Auth, incluindo Google. Não crie senhas
+com INSERT nesta tabela. Cadastre pelos formulários ou pelas APIs oficiais de Auth.
+
+COMANDOS DO DIA A DIA (SQL EDITOR)
+Consultar:
+  SELECT name, price_cents FROM public.products WHERE published = true;
+Alterar preço (R$ 199,00 = 19900 centavos):
+  UPDATE public.products SET price_cents = 19900 WHERE slug = 'reality-tee';
+Alterar estoque de uma combinação:
+  UPDATE public.variants SET stock = 10 WHERE sku = 'uts-001-bone-M';
+Retirar da vitrine mantendo o registro:
+  UPDATE public.products SET published = false WHERE slug = 'after-hours-tee';
+Consultar a coleção e suas peças:
+  SELECT c.name AS colecao, p.name AS peca
+  FROM public.collections c JOIN public.products p ON p.collection_id = c.id;
+
+Para cadastrar uma nova peça, copie um bloco INSERT INTO products e variants de
+seed.sql, altere slug, catalog_key e SKU para valores únicos e forneça as imagens.
+Categorias atuais no catálogo local: Jaquetas e Blusas.
+kind: tee, hoodie, trousers ou tote. Cores: bone, obsidian, moon, ash.
+images é JSON: {"bone":"/assets/products/tee-bone.png"}.
+Também aceita URLs públicas do bucket catalog. Precisa de imagem para cada cor.
+Para uma nova peça, catalog_key pode ser NULL; a interface então usa o UUID do banco.
+Os quatro produtos do seed usam as chaves uts-101...uts-104.
+variants.price_cents é opcional; quando NULL, usa o preço do produto. Quando definido,
+a seleção de tamanho e o carrinho usam esse preço específico da variante.
+
+DELETE remove dados. Os exemplos em examples/crud.sql estão dentro de transações
+terminadas em ROLLBACK para você observar o resultado sem gravar o exercício.
+Troque por COMMIT apenas no bloco que decidir aplicar. Sempre use WHERE.
+Excluir um produto remove suas variantes e favoritos relacionados por cascata.
+Para só ocultar um produto da loja, prefira published=false.
+
+ACESSO E RLS
+Visitante: lê somente produtos/coleções publicados e suas variantes.
+Cliente: não altera catálogo nem estoque, lê apenas seus próprios pedidos.
+Admin: altera produtos, coleções e variantes. Não marca pedido pago pelo navegador.
+A chave pública é limitada pelas políticas. service_role nunca vai no frontend.
+Para autorizar VOCÊ como administrador, primeiro crie sua conta normalmente, copie
+o UUID correto em Authentication / Users e, no SQL Editor, execute conscientemente:
+  INSERT INTO public.admin_roles (user_id) VALUES ('SEU-UUID-AQUI')
+  ON CONFLICT DO NOTHING;
+Nenhum usuário foi promovido ou criado automaticamente nesta entrega.
+
+COMPORTAMENTO DA APLICAÇÃO
+Sem credenciais: catálogo conceitual local, autenticação indisponível.
+Com credenciais: catálogo exclusivamente do banco. Se a consulta falha, a loja
+mostra erro e botão de nova tentativa; não esconde o problema com dados fictícios.
+Banco vazio: estado vazio. Produtos sem imagem/variante válida não entram na vitrine.
+Mudanças feitas no SQL Editor aparecem após atualizar a página. Salvar/excluir no
+Admin atualiza o catálogo compartilhado. Não foi adicionado Realtime.
+O carrinho usa o preço atual e limita quantidade pelo estoque daquela cor/tamanho.
+Durante falha/carregamento do catálogo, a sacola persistida não é apagada.
+Auth e a área pessoal continuam acessíveis mesmo se o catálogo falhar.
+
+LIMITES
+Os scripts ainda não foram executados no SEU Supabase porque não há credenciais.
+Foram executados em PostgreSQL isolado com PGlite apenas nos testes (devDependency),
+incluindo RLS, seed repetido, CRUD, estoque e isolamento de pedidos por usuário.
+O scaffolding auth/storage dos testes substitui os schemas geridos pelo Supabase;
+a validação final de Auth/Storage/PostgREST depende do projeto Supabase configurado.
+Pagamentos, criação de pedidos e reserva concorrente de estoque continuam fora
+desta entrega. Não reduza estoque ou confirme pagamento somente no browser.
+
+REFERÊNCIAS
+https://supabase.com/docs/guides/database/tables
+https://supabase.com/docs/guides/database/postgres/row-level-security
+https://supabase.com/docs/reference/javascript/select

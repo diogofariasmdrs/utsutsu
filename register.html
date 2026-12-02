@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#080808" />
+    <meta
+      name="description"
+      content="UTSUTSU — a loja da CAMEMORI. Streetwear japonês independente."
+    />
+    <title>UTSUTSU — CAMEMORI</title>
+  </head>
+  <body data-page="register">
+    <a class="skip-link" href="#content">Pular para o conteúdo</a>
+    <div id="site-header"></div>
+    <main id="content" class="auth-page">
+      <aside class="auth-art" aria-label="Universo CAMEMORI">
+        <img
+          src="/assets/campaign-back.webp"
+          alt="Corte amplo da camiseta escura sob a luz vermelha da campanha"
+        />
+        <div>
+          <p>CAMEMORI</p>
+          <h2>Uma forma de<br /><em>estar presente.</em></h2>
+        </div>
+      </aside>
+      <section class="auth-panel">
+        <a class="auth-brand" href="/index.html" aria-label="CAMEMORI — início"
+          ><img
+            src="/assets/brand/camemori.png"
+            alt="CAMEMORI"
+            width="62"
+            height="70"
+        /></a>
+        <header class="auth-heading">
+          <h1>Faça parte.</h1>
+          <p>Crie sua conta e encontre sua própria forma de vestir.</p>
+        </header>
+        <p
+          class="auth-notice status-message"
+          id="auth-status"
+          role="status"
+          aria-live="polite"
+        ></p>
+        <button type="button" class="google-button" id="google-auth" disabled>
+          Continuar com Google
+        </button>
+        <div class="auth-divider"><span>ou com seu e-mail</span></div>
+        <form id="auth-form" class="auth-form" novalidate>
+          <fieldset disabled>
+            <div class="auth-field">
+              <label for="name">Nome</label
+              ><input
+                id="name"
+                name="name"
+                type="text"
+                autocomplete="name"
+                aria-describedby="name-error"
+                required
+              /><span id="name-error" class="field-error"></span>
+            </div>
+            <div class="auth-field">
+              <label for="email">E-mail</label
+              ><input
+                id="email"
+                name="email"
+                type="email"
+                autocomplete="email"
+                aria-describedby="email-error"
+                required
+              /><span id="email-error" class="field-error"></span>
+            </div>
+            <div class="auth-field">
+              <label for="password">Senha</label>
+              <div class="password-field">
+                <input
+                  id="password"
+                  name="password"
+                  type="password"
+                  autocomplete="new-password"
+                  aria-describedby="password-error"
+                  required
+                /><button
+                  type="button"
+                  data-show-password="password"
+                  aria-label="Mostrar senha"
+                  aria-pressed="false"
+                >
+                  Mostrar
+                </button>
+              </div>
+              <span id="password-error" class="field-error"></span>
+            </div>
+            <div class="auth-field">
+              <label for="confirmPassword">Confirmação de senha</label>
+              <div class="password-field">
+                <input
+                  id="confirmPassword"
+                  name="confirmPassword"
+                  type="password"
+                  autocomplete="new-password"
+                  aria-describedby="confirmPassword-error"
+                  required
+                /><button
+                  type="button"
+                  data-show-password="confirmPassword"
+                  aria-label="Mostrar confirmação de senha"
+                  aria-pressed="false"
+                >
+                  Mostrar
+                </button>
+              </div>
+              <span id="confirmPassword-error" class="field-error"></span>
+            </div>
+            <button type="submit" class="primary">Criar conta</button>
+          </fieldset>
+        </form>
+        <div class="auth-links">
+          <p>Já tem conta? <a href="/login.html" data-auth-link>Entrar</a></p>
+        </div>
+      </section>
+    </main>
+    <div id="site-footer"></div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <noscript
+      ><p>
+        Ative o JavaScript para carregar o catálogo, a sacola e os recursos de
+        conta.
+      </p></noscript
+    >
+    <script type="module" src="/js/entry.js"></script>
+  </body>
+</html>

@@ -1,0 +1,46 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "installCommand": "npm ci",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "redirects": [
+    { "source": "/shop", "destination": "/shop.html" },
+    { "source": "/collections", "destination": "/collections.html" },
+    { "source": "/collections/:path*", "destination": "/collections.html" },
+    { "source": "/about", "destination": "/about.html" },
+    { "source": "/contact", "destination": "/contact.html" },
+    { "source": "/bag", "destination": "/bag.html" },
+    { "source": "/checkout", "destination": "/checkout.html" },
+    { "source": "/favorites", "destination": "/favorites.html" },
+    { "source": "/login", "destination": "/login.html" },
+    { "source": "/register", "destination": "/register.html" },
+    { "source": "/recover", "destination": "/recover.html" },
+    { "source": "/reset-password", "destination": "/reset-password.html" },
+    { "source": "/auth/callback", "destination": "/auth-callback.html" },
+    { "source": "/account", "destination": "/account.html" },
+    { "source": "/account/orders", "destination": "/orders.html" },
+    { "source": "/account/login", "destination": "/login.html" },
+    { "source": "/account/register", "destination": "/register.html" },
+    { "source": "/account/recover", "destination": "/recover.html" },
+    { "source": "/account/reset", "destination": "/reset-password.html" },
+    { "source": "/admin", "destination": "/admin.html" },
+    { "source": "/product/:slug", "destination": "/product.html?slug=:slug" },
+    { "source": "/shop/:slug", "destination": "/product.html?slug=:slug" }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "X-Frame-Options", "value": "DENY" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=(), payment=()" }
+      ]
+    },
+    {
+      "source": "/assets/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }]
+    }
+  ]
+}

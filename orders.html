@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#080808" />
+    <meta
+      name="description"
+      content="UTSUTSU — a loja da CAMEMORI. Streetwear japonês independente."
+    />
+    <title>UTSUTSU — CAMEMORI</title>
+  </head>
+  <body data-page="orders">
+    <a class="skip-link" href="#content">Pular para o conteúdo</a>
+    <div id="site-header"></div>
+    <main id="content" class="page account-page">
+      <div class="page-heading">
+        <span class="eyebrow">MINHA CONTA</span>
+        <h1>Seu espaço.</h1>
+        <p id="account-email"></p>
+      </div>
+      <p data-page-loading role="status">Restaurando seu acesso…</p>
+      <div id="account-private" hidden>
+        <nav class="account-nav" aria-label="Sua conta">
+          <a href="/account.html">Perfil</a
+          ><a href="/favorites.html">Favoritos</a
+          ><a href="/orders.html">Pedidos</a
+          ><button id="logout">Sair da conta</button>
+        </nav>
+        <section class="account-content">
+          <h2>Histórico de pedidos</h2>
+          <div id="orders-list"></div>
+        </section>
+        <p id="account-status" role="status"></p>
+      </div>
+    </main>
+    <div id="site-footer"></div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <noscript
+      ><p>
+        Ative o JavaScript para carregar o catálogo, a sacola e os recursos de
+        conta.
+      </p></noscript
+    >
+    <script type="module" src="/js/entry.js"></script>
+  </body>
+</html>

@@ -1,0 +1,126 @@
+UTSUTSU / CAMEMORI — ATIVAR SUPABASE AUTH
+Versão 0.1.0
+
+ESTADO ATUAL
+A integração usa @supabase/supabase-js. Não há credenciais reais no projeto.
+Login, cadastro e Google ficam indisponíveis até configurar o ambiente e gerar
+um novo build. Não existem sessões demonstrativas nem usuários criados pelo site.
+
+1. PROJETO SUPABASE
+Crie ou selecione seu projeto em https://supabase.com/dashboard.
+Copie a Project URL e a chave pública anon (ou publishable) na área Connect/API Keys.
+Copie .env.example para .env.local e preencha:
+  VITE_SUPABASE_URL=https://SEU-PROJETO.supabase.co
+  VITE_SUPABASE_ANON_KEY=SUA-CHAVE-PUBLICA
+O nome ANON_KEY foi mantido conforme solicitado. Aceita a chave pública publishable.
+Nunca use service_role, secret key ou Google Client Secret no frontend.
+.env.local está ignorado pelo Git; não envie esse arquivo ao GitHub.
+Reinicie npm run dev depois de alterar o ambiente.
+Vite incorpora VITE_* no build: para o site hospedado, configure as mesmas variáveis
+no ambiente de build e execute npm run build antes de empacotar/publicar de novo.
+Alterar apenas variáveis de runtime de uma hospedagem estática não muda o bundle.
+
+2. E-MAIL E SENHA
+Em Authentication / Sign In / Providers, habilite Email e o cadastro de usuários.
+Mantenha confirmação de e-mail ativada para validar o endereço.
+Defina a política de senha com mínimo de 8 caracteres (o frontend exige esse mínimo).
+Para enviar confirmações e recuperação em produção, configure um provedor SMTP
+próprio em Auth / Email. O remetente padrão do Supabase tem restrições de envio.
+Nos templates de confirmação e recuperação, mantenha o link {{ .ConfirmationURL }}.
+Ele permite ao Supabase verificar o token e retornar ao redirectTo da aplicação.
+Não substitua por um link direto ao site que ignore a verificação.
+
+3. URLS NO SUPABASE
+Authentication / URL Configuration:
+Site URL (substitua pelo domínio real da Vercel após o primeiro deploy):
+  https://SEU-DOMINIO.vercel.app
+Redirect URLs (uma entrada por linha):
+  https://SEU-DOMINIO.vercel.app/auth-callback.html**
+  https://SEU-DOMINIO.vercel.app/reset-password.html
+  http://127.0.0.1:5174/auth-callback.html**
+  http://127.0.0.1:5174/reset-password.html
+Se usar localhost em vez de 127.0.0.1, adicione também:
+  http://localhost:5174/auth-callback.html**
+  http://localhost:5174/reset-password.html
+O padrão callback** fica limitado ao domínio e caminho configurados e permite o parâmetro next.
+Não permita hosts arbitrários. Ao mudar o domínio ou porta, atualize as entradas.
+
+4. GOOGLE CLOUD
+Abra https://console.cloud.google.com/ e crie ou selecione um projeto.
+Em Google Auth Platform, configure Branding, Audience e Data Access.
+Informe o nome da marca, e-mail de suporte e domínio do site. Use apenas os escopos
+openid, userinfo.email e userinfo.profile. Em Testing, adicione suas contas de teste.
+Em Clients, crie OAuth Client ID do tipo Web application.
+Authorized JavaScript origins (substitua pelo domínio real da Vercel):
+  https://SEU-DOMINIO.vercel.app
+  http://127.0.0.1:5174
+  http://localhost:5174  (somente se usar esta origem)
+Authorized redirect URIs:
+  https://SEU-PROJETO.supabase.co/auth/v1/callback
+Copie o callback exato exibido na configuração do provedor Google no Supabase.
+Este é o retorno Google -> Supabase. Não é /auth/callback da loja.
+Copie o Client ID e o Client Secret. No painel Supabase, Authentication / Providers /
+Google, ative o provedor, cole ambos e salve. O segredo fica apenas no Supabase.
+Publique o consentimento Google quando estiver pronto para receber usuários fora
+da lista de testes; cumpra a verificação de domínio/branding solicitada pelo Google.
+
+5. FLUXOS IMPLEMENTADOS
+/login: e-mail/senha, mostrar senha, erros traduzidos e retorno seguro via next.
+/register: nome, e-mail, senha e confirmação; mensagem de confirmação por e-mail.
+/recover: resetPasswordForEmail, com mensagem que não revela se o e-mail existe.
+/reset-password: updateUser após o retorno autenticado de recuperação.
+/auth/callback: aguarda o SDK trocar o code PKCE, trata cancelamento/erro e redireciona.
+/account.html e /orders.html: protegidas; perfil, pedidos reais e saída da sessão local.
+Rotas /account/login, /account/register, /account/recover e /account/reset preservadas.
+Google: signInWithOAuth({ provider: 'google', options: { redirectTo } }).
+Cadastro por e-mail: signUp com display_name e emailRedirectTo.
+O SDK persiste/renova a sessão; store/session.js acompanha onAuthStateChange para header
+e páginas. getSession restaura a sessão no carregamento. Não há senha no store.
+PKCE usa um verificador local. Abra o link de confirmação/recuperação no mesmo
+navegador e dispositivo que iniciaram o fluxo. Se expirar, solicite outro link.
+A rota de retorno aceita somente caminhos locais e bloqueia loops para páginas Auth.
+
+6. BANCO E PERMISSÕES
+Supabase Auth não precisa da migração da loja para login/cadastro.
+O histórico de pedidos usa orders.user_id. Siga docs/DATABASE_SETUP.txt para aplicar
+as migrações 001_store.sql e 002_catalog_interface.sql, seguidas de seed.sql.
+O SQL foi testado em PostgreSQL via PGlite, mas ainda não aplicado ao seu Supabase.
+Leia as instruções para um banco existente antes de executar as migrações.
+RLS é a autorização real dos dados; o guard JavaScript é apenas navegação da interface.
+Com as variáveis configuradas, o catálogo lê produtos, preços e estoque do Supabase.
+Sem configuração, usa o catálogo local. Sacola e favoritos continuam locais.
+Pagamentos não foram ativados.
+A área Admin usa a regra admin_roles existente. Nunca autorize admins por metadados
+editáveis pelo próprio usuário.
+
+7. VALIDAÇÃO APÓS CONFIGURAR
+- Cadastre uma conta sua, confirme pelo e-mail no mesmo navegador e veja o header.
+- Entre com senha errada: deve exibir erro sem iniciar sessão.
+- Entre corretamente, atualize a página: deve permanecer conectado.
+- Saia; abra /account/orders: deve ir a /login.html?next=... e voltar após autenticar.
+- Use Continuar com Google; confirme sua identidade no Google e volte à loja.
+- Cancele o Google: não deve criar sucesso visual nem entrar na área pessoal.
+- Solicite recuperação; abra o e-mail, altere a senha e teste a nova senha.
+- Teste um link expirado e uma segunda utilização do mesmo link.
+- Teste desktop e celular, com as URLs de retorno do ambiente correspondente.
+Nenhum envio de e-mail, conta real, token real ou login Google foi executado sem
+credenciais. Os testes automatizados usam fixtures isoladas e fetch simulado somente
+em tests/, não no aplicativo. Eles não substituem esta validação com o provedor.
+
+REFERÊNCIAS OFICIAIS
+Google: https://supabase.com/docs/guides/auth/social-sign-in/auth-google
+Redirecionamentos: https://supabase.com/docs/guides/auth/redirect-urls
+PKCE: https://supabase.com/docs/guides/auth/sessions/pkce-flow
+Recuperação: https://supabase.com/docs/reference/javascript/auth-resetpasswordforemail
+E-mail: https://supabase.com/docs/guides/auth/auth-smtp
+
+ATUALIZAÇÃO — CATÁLOGO POSTGRESQL
+O catálogo agora lê do Supabase quando as variáveis estão configuradas.
+Siga também docs/DATABASE_SETUP.txt e aplique 001_store.sql, 002_catalog_interface.sql
+e seed.sql antes de validar a loja conectada. Auth funciona independentemente das
+tabelas comerciais. Uma falha no catálogo não bloqueia /login ou /register.
+
+MIGRACAO VANILLA
+As paginas usam arquivos .html. O callback atual e /auth-callback.html;
+recuperacao retorna a /reset-password.html. Os caminhos antigos continuam
+redirecionando antes de inicializar o SDK, preservando code, next e hash.

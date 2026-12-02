@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#080808" />
+    <meta
+      name="description"
+      content="UTSUTSU — a loja da CAMEMORI. Streetwear japonês independente."
+    />
+    <title>UTSUTSU — CAMEMORI</title>
+  </head>
+  <body data-page="auth-callback">
+    <a class="skip-link" href="#content">Pular para o conteúdo</a>
+    <div id="site-header"></div>
+    <main id="content" class="auth-page">
+      <aside class="auth-art" aria-label="Universo CAMEMORI">
+        <img
+          src="/assets/campaign-back.webp"
+          alt="Corte amplo da camiseta escura sob a luz vermelha da campanha"
+        />
+        <div>
+          <p>CAMEMORI</p>
+          <h2>Uma forma de<br /><em>estar presente.</em></h2>
+        </div>
+      </aside>
+      <section class="auth-panel">
+        <a class="auth-brand" href="/index.html" aria-label="CAMEMORI — início"
+          ><img
+            src="/assets/brand/camemori.png"
+            alt="CAMEMORI"
+            width="62"
+            height="70"
+        /></a>
+        <header class="auth-heading">
+          <h1>Confirmando seu acesso.</h1>
+          <p>Aguarde enquanto confirmamos o retorno do provedor.</p>
+        </header>
+        <p
+          class="auth-notice status-message"
+          id="auth-status"
+          role="status"
+          aria-live="polite"
+        ></p>
+        <a
+          hidden
+          class="primary"
+          id="callback-back"
+          href="/login.html"
+          data-auth-link
+          >Voltar para entrar</a
+        >
+      </section>
+    </main>
+    <div id="site-footer"></div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <noscript
+      ><p>
+        Ative o JavaScript para carregar o catálogo, a sacola e os recursos de
+        conta.
+      </p></noscript
+    >
+    <script type="module" src="/js/entry.js"></script>
+  </body>
+</html>
