@@ -232,7 +232,7 @@ main {
   margin: 0;
 }
 
-/* Modelo da hero: roupa preta sobre fundo escuro precisa de um brilho leve no contorno. */
+/* Modelo da hero: sem brilho no contorno (criava um halo claro sobre a lua vermelha). */
 .hero-model {
-  filter: brightness(1.18) drop-shadow(0 0 26px #f2eee82e);
+  filter: none;
 }

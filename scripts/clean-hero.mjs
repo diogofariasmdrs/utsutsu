@@ -77,5 +77,27 @@ for (let y = 0; y < h; y++)
     data[i + 3] = na < 28 ? 0 : na;
     fixed++;
   }
+// Acabamento: recolhe a borda 1 px e suaviza. Qualquer fio claro que restou no contorno
+// some, e a silhueta fica macia sobre a lua vermelha. Cores não mudam.
+const eroded = new Uint8Array(w * h);
+for (let y = 0; y < h; y++)
+  for (let x = 0; x < w; x++) {
+    let m = 255;
+    for (let dy = -1; dy <= 1; dy++)
+      for (let dx = -1; dx <= 1; dx++) {
+        const nx = x + dx, ny = y + dy;
+        m = Math.min(m, nx < 0 || ny < 0 || nx >= w || ny >= h ? 0 : data[at(nx, ny) + 3]);
+      }
+    eroded[y * w + x] = m;
+  }
+const { data: soft, info: softInfo } = await sharp(Buffer.from(eroded), { raw: { width: w, height: h, channels: 1 } })
+  .blur(0.8)
+  .raw()
+  .toBuffer({ resolveWithObject: true });
+for (let p = 0; p < w * h; p++) {
+  const a = Math.min(data[p * 4 + 3], soft[p * softInfo.channels]);
+  data[p * 4 + 3] = a < 12 ? 0 : a;
+  if (a < 12) data[p * 4] = data[p * 4 + 1] = data[p * 4 + 2] = 0;
+}
 await sharp(data, { raw: info }).webp({ quality: 92, alphaQuality: 100, effort: 6 }).toFile(output);
 console.log(`hero: ${removed} px de fundo removidos, ${fixed} px de borda limpos -> ${output}`);

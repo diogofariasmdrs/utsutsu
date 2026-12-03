@@ -495,3 +495,14 @@
   fill: var(--wine-light);
   stroke: var(--wine-light);
 }
+
+/* Títulos da loja e dos favoritos: Manrope pesada em caixa-alta, como a home e a Coleção */
+.shop-page .page-heading h1 {
+  font-family: Manrope, Arial, sans-serif;
+  font-style: normal;
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: clamp(2.4rem, 5.2vw, 5rem);
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+}

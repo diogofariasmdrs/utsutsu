@@ -971,36 +971,23 @@
   }
 }
 
-/* Sombra de contato sob a modelo: sem chão, só o peso dela no espaço. */
+/* Sem chão: as botas se dissolvem numa névoa escura, como se ela saísse da sombra. */
+.hero-model {
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 80%, #0000 99%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 80%, #0000 99%);
+}
 .hero-shadow {
   position: absolute;
-  z-index: 1;
-  left: 50%;
-  bottom: 4px;
-  width: calc(clamp(560px, 48vw, 720px) * 0.46);
-  height: 46px;
-  transform: translateX(-50%);
-  border-radius: 50%;
-  background: radial-gradient(
-    ellipse at 50% 50%,
-    #000000e6 0%,
-    #000000a6 30%,
-    #00000040 58%,
-    #00000000 72%
-  );
-  filter: blur(2px);
+  z-index: 2;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 30%;
+  background: linear-gradient(to top, #0d0d0d 0%, #0d0d0dcc 30%, #0d0d0d00 100%);
   pointer-events: none;
-}
-@media (max-width: 1100px) {
-  .hero-shadow {
-    left: 53%;
-  }
 }
 @media (max-width: 760px) {
   .hero-shadow {
-    left: 58%;
-    bottom: 64px;
-    width: 230px;
-    height: 34px;
+    height: 38%;
   }
 }
