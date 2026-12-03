@@ -77,6 +77,31 @@ for (let y = 0; y < h; y++)
     data[i + 3] = na < 28 ? 0 : na;
     fixed++;
   }
+// A fresta entre o braço e a cintura (vista de frente) era fundo branco na foto. Recortada,
+// ela mostrava o que está atrás (as letras claras de UTSUTSU) como um risco claro.
+// Numa foto real ali é sombra: preenche com o preto da roupa, opaco.
+const GAP = { x0: 278, y0: 396, x1: 326, y1: 512 };
+for (let y = GAP.y0; y <= GAP.y1; y++)
+  for (let x = GAP.x0; x <= GAP.x1; x++) {
+    const i = at(x, y);
+    const r = data[i], g = data[i + 1], b = data[i + 2];
+    const gray = Math.max(r, g, b) - Math.min(r, g, b) < 26 && (r + g + b) / 3 > 28; // pontilhado claro
+    if (data[i + 3] === 255 && !gray) continue;
+    data[i] = 8, data[i + 1] = 7, data[i + 2] = 8, data[i + 3] = 255;
+  }
+// Triângulo fechado entre a cintura e a mão no bolso: mesmo problema, menor.
+// Só pixels não opacos; a borda semitransparente é misturada com o escuro (a pele fica igual).
+const POCKET = { x0: 284, y0: 509, x1: 320, y1: 538 };
+for (let y = POCKET.y0; y <= POCKET.y1; y++)
+  for (let x = POCKET.x0; x <= POCKET.x1; x++) {
+    const i = at(x, y);
+    const a = data[i + 3] / 255;
+    if (a === 1) continue;
+    data[i] = Math.round(data[i] * a + 8 * (1 - a));
+    data[i + 1] = Math.round(data[i + 1] * a + 7 * (1 - a));
+    data[i + 2] = Math.round(data[i + 2] * a + 8 * (1 - a));
+    data[i + 3] = 255;
+  }
 // Acabamento: recolhe a borda 1 px e suaviza. Qualquer fio claro que restou no contorno
 // some, e a silhueta fica macia sobre a lua vermelha. Cores não mudam.
 const eroded = new Uint8Array(w * h);
