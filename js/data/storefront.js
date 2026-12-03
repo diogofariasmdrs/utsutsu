@@ -6,7 +6,7 @@ export const storefront = {
     label: "Conheça a marca",
     to: "/about.html",
   },
-  hero: { image: "/assets/hero-utsutsu-model.webp", word: "UTSUTSU" },
+  hero: { image: "/assets/hero-model-clean.webp?v=3", word: "UTSUTSU" },
   collection: {
     image: "/assets/campaign-back.png",
     subtitle: "Silhuetas livres. Presença que fica.",
