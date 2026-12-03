@@ -21,6 +21,8 @@ export function initFavorites() {
         "aria-label",
         `${selected ? "Remover" : "Adicionar"} ${button.dataset.productName || "peça"} ${selected ? "dos" : "aos"} favoritos`,
       );
+      const label = button.querySelector("[data-favorite-label]");
+      if (label) label.textContent = selected ? "Salvo nos favoritos" : "Guardar nos favoritos";
     }),
   );
 }

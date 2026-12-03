@@ -32,7 +32,7 @@ export async function init({ catalogReady }) {
           unit = priceOf(p, item.color, item.size);
         return `<li><img src="${imageURL(photo(p, item.color))}" alt="" width="72" height="90"><div><strong>${e(p.name)}</strong><span>${e(colors[item.color].label)} · ${e(item.size)} · ${item.quantity} × ${money(unit)}</span></div><span>${money(unit * item.quantity)}</span></li>`;
       })
-      .join("")}</ul><div><span>Subtotal</span><span>${money(amounts.subtotal)}</span></div>${amounts.discount ? `<div><span>Desconto · UTSUTSU10</span><span>− ${money(amounts.discount)}</span></div>` : ""}<div><span>Frete</span><span>A calcular</span></div><div class="total"><span>Total</span><span>${money(amounts.total)}</span></div><a class="text-link" href="/bag.html">Editar sacola</a></aside>`;
+      .join("")}</ul><div><span>Subtotal</span><span>${money(amounts.subtotal)}</span></div>${amounts.discount ? `<div><span>Desconto · UTSUTSU10</span><span>− ${money(amounts.discount)}</span></div>` : ""}<div><span>Frete</span><span>A calcular</span></div><div class="total"><span>Total</span><span>${money(amounts.total)}</span></div><a class="text-link" href="/bag.html">Editar carrinho</a></aside>`;
   }
 
   function render() {
@@ -42,7 +42,7 @@ export async function init({ catalogReady }) {
     }
     const items = getCart();
     if (!items.length) {
-      root.innerHTML = empty("Sua sacola está vazia.", "Escolha uma peça para finalizar a compra.");
+      root.innerHTML = empty("Seu carrinho está vazio.", "Escolha uma peça para finalizar a compra.");
       return;
     }
     const amounts = totals(items, coupon, catalog.products);
@@ -102,7 +102,7 @@ export async function init({ catalogReady }) {
       // Ambiente de teste: nada é cobrado nem gravado. Os campos do cartão são apagados já.
       ["cardNumber", "cardName", "cardExpiry", "cardCvc"].forEach((n) => (form.elements[n].value = ""));
       const method = data.method;
-      root.querySelector(".checkout-form").outerHTML = `<section class="checkout-result" tabindex="-1"><h2>Pagamento não processado</h2><p>Os dados foram conferidos, mas este é um ambiente de teste: nenhuma cobrança foi feita${method === "card" ? "" : method === "pix" ? ", nenhum código Pix foi gerado" : ", nenhum boleto foi emitido"} e nenhum pedido foi criado.</p><p>Sua sacola continua salva.</p><a class="outline-button" href="/bag.html">Voltar à sacola</a></section>`;
+      root.querySelector(".checkout-form").outerHTML = `<section class="checkout-result" tabindex="-1"><h2>Pagamento não processado</h2><p>Os dados foram conferidos, mas este é um ambiente de teste: nenhuma cobrança foi feita${method === "card" ? "" : method === "pix" ? ", nenhum código Pix foi gerado" : ", nenhum boleto foi emitido"} e nenhum pedido foi criado.</p><p>Seu carrinho continua salvo.</p><a class="outline-button" href="/bag.html">Voltar ao carrinho</a></section>`;
       root.querySelector(".checkout-result").focus();
     });
   }

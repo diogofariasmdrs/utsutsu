@@ -486,3 +486,12 @@
     transition: none;
   }
 }
+
+/* Favoritar na página da peça: coração cheio quando salvo */
+.wishlist.selected {
+  opacity: 1;
+}
+.wishlist.selected svg {
+  fill: var(--wine-light);
+  stroke: var(--wine-light);
+}

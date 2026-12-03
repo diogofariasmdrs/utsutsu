@@ -30,6 +30,7 @@ export function mapProduct(row) {
     "jaqueta-akane": "Jaqueta Utsutsu",
     "blusa-akane-manga-longa": "Blusa Utsutsu manga longa",
     "blusa-akane-manga-curta": "Blusa Utsutsu manga curta",
+    "moletom-utsutsu-capuz": "Moletom Utsutsu com capuz",
   };
   return {
     id: row.catalog_key || row.id,

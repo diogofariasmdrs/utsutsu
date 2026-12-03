@@ -20,12 +20,12 @@ export async function init({ catalogReady, page }) {
     if (!items.length) {
       root.innerHTML = empty(
         "Espaço para uma nova escolha.",
-        "Sua sacola está vazia.",
+        "Seu carrinho está vazio.",
       );
       return;
     }
     const amounts = totals(items, coupon, catalog.products);
-    root.innerHTML = `<div class="page-heading"><span class="eyebrow">${checkout ? "REVISÃO DA COMPRA" : "SUA SELEÇÃO"}</span><h1>${checkout ? "Uma última olhada." : "Sua sacola."}</h1></div><div class="bag-grid"><div>${items
+    root.innerHTML = `<div class="page-heading"><span class="eyebrow">${checkout ? "REVISÃO DA COMPRA" : "SUA SELEÇÃO"}</span><h1>${checkout ? "Uma última olhada." : "Seu carrinho."}</h1></div><div class="bag-grid"><div>${items
       .map((item) => {
         const p = catalog.products.find((p) => p.id === item.productId),
           key = keyOf(item);
@@ -42,7 +42,7 @@ export async function init({ catalogReady, page }) {
       })
       .join(
         "",
-      )}<a class="text-link" href="${checkout ? "/bag.html" : "/shop.html"}">${checkout ? "Editar sacola" : "Continuar explorando"}</a></div><aside class="order-summary"><h2>Resumo</h2><div><span>Subtotal</span><span>${money(amounts.subtotal)}</span></div>${amounts.discount ? `<div><span>Desconto · UTSUTSU10</span><span>− ${money(amounts.discount)}</span></div>` : ""}<div><span>Frete</span><span>A definir</span></div><div class="total"><span>Total parcial</span><span>${money(amounts.total)}</span></div>${checkout ? '<div class="checkout-notice"><h3>O próximo capítulo está sendo preparado.</h3><p>Os pagamentos ainda não estão disponíveis. Sua seleção permanece na sacola; nenhum pedido foi criado e nenhuma cobrança será realizada.</p><a class="outline-button" href="/contact.html">Informações da loja</a></div>' : `<form class="coupon" id="coupon-form"><label class="sr-only" for="coupon">Cupom</label><input id="coupon" name="coupon" value="${e(coupon)}" placeholder="Seu cupom"><button>Aplicar</button></form><p class="fine-print">Teste o cupom UTSUTSU10.</p>${coupon ? '<button class="text-button" data-remove-coupon>Remover cupom</button>' : ""}<p role="status">${e(message)}</p><a class="primary" href="/checkout.html">Finalizar compra</a>`}<p class="fine-print">Coleção e valores demonstrativos. O frete não está incluído.</p></aside></div>`;
+      )}<a class="text-link" href="${checkout ? "/bag.html" : "/shop.html"}">${checkout ? "Editar carrinho" : "Continuar explorando"}</a></div><aside class="order-summary"><h2>Resumo</h2><div><span>Subtotal</span><span>${money(amounts.subtotal)}</span></div>${amounts.discount ? `<div><span>Desconto · UTSUTSU10</span><span>− ${money(amounts.discount)}</span></div>` : ""}<div><span>Frete</span><span>A definir</span></div><div class="total"><span>Total parcial</span><span>${money(amounts.total)}</span></div>${checkout ? '<div class="checkout-notice"><h3>O próximo capítulo está sendo preparado.</h3><p>Os pagamentos ainda não estão disponíveis. Sua seleção permanece no carrinho; nenhum pedido foi criado e nenhuma cobrança será realizada.</p><a class="outline-button" href="/contact.html">Informações da loja</a></div>' : `<form class="coupon" id="coupon-form"><label class="sr-only" for="coupon">Cupom</label><input id="coupon" name="coupon" value="${e(coupon)}" placeholder="Seu cupom"><button>Aplicar</button></form><p class="fine-print">Teste o cupom UTSUTSU10.</p>${coupon ? '<button class="text-button" data-remove-coupon>Remover cupom</button>' : ""}<p role="status">${e(message)}</p><a class="primary" href="/checkout.html">Finalizar compra</a>`}<p class="fine-print">Coleção e valores demonstrativos. O frete não está incluído.</p></aside></div>`;
   }
   render();
   await catalogReady;

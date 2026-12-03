@@ -19,7 +19,7 @@ function save(items) {
   try {
     localStorage.setItem(key, JSON.stringify(raw));
   } catch {
-    announce("Não foi possível salvar a sacola neste navegador.");
+    announce("Não foi possível salvar o carrinho neste navegador.");
   }
   window.dispatchEvent(new Event("cart:change"));
 }
@@ -45,7 +45,7 @@ export function addToCart(product, color, size, quantity = 1) {
   const amount = Math.min(Math.max(1, Math.trunc(quantity) || 1), available);
   save([...items, { productId: product.id, color, size, quantity: amount }]);
   announce(
-    `${product.name} adicionada à sacola.${amount < quantity ? " Quantidade ajustada ao estoque." : ""}`,
+    `${product.name} adicionada ao carrinho.${amount < quantity ? " Quantidade ajustada ao estoque." : ""}`,
   );
   return true;
 }

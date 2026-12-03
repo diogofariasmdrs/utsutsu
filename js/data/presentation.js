@@ -25,6 +25,18 @@ export const presentation = {
       `${akane}/blusa-longa-lado.webp`,
       `${akane}/blusa-longa-costas.webp`,
     ],
+    details: [
+      { src: `${akane}/details/gola-alta-bolso-peitoral.webp`, label: "Bolso peitoral embutido" },
+      { src: `${akane}/details/gola-alta-bolso-manga.webp`, label: "Bolso embutido na manga" },
+    ],
+    detailNote: "Os bolsos ficam escondidos nas costuras do recorte diagonal; por fora, só aparece o botão.",
+  },
+  "moletom-utsutsu-capuz": {
+    spin: [`${akane}/jaqueta-capuz-frente.webp`, `${akane}/jaqueta-capuz-costas.webp`],
+    details: [
+      { src: `${akane}/details/capuz-bolso-peitoral.webp`, label: "Bolso peitoral embutido" },
+      { src: `${akane}/details/capuz-bolso-manga.webp`, label: "Bolso embutido na manga" },
+    ],
   },
   "blusa-akane-manga-curta": {
     spin: [

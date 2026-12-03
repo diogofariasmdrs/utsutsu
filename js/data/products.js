@@ -42,6 +42,30 @@ export const products = [
     collection: "UTSUTSU",
   },
   {
+    id: "uts-102",
+    slug: "moletom-utsutsu-capuz",
+    name: "Moletom Utsutsu com capuz",
+    category: "Moletons",
+    kind: "hoodie",
+    images: { moon: "/assets/products/akane/jaqueta-capuz-frente.webp" },
+    gallery: [
+      { src: "/assets/products/akane/jaqueta-capuz-frente.webp", label: "Frente" },
+      { src: "/assets/products/akane/jaqueta-capuz-costas.webp", label: "Costas" },
+    ],
+    price: 25000,
+    oldPrice: null,
+    defaultColor: "moon",
+    colors: ["moon"],
+    sizes: { P: 3, M: 5, G: 5, GG: 2 },
+    headline: ["Capuz alto,", "fecho de lado."],
+    description:
+      "Moletom com capuz, mangas bufantes bicolores e fecho transversal com botões e nós japoneses.",
+    composition: "Composição e gramatura a confirmar na produção.",
+    detail:
+      "Preto com recortes carmim nos ombros e nas mangas. O fecho cruza o peito em diagonal, com botões e nós de passamanaria, e o bordado de cerejeira acompanha o ombro.",
+    collection: "UTSUTSU",
+  },
+  {
     id: "uts-103",
     slug: "blusa-akane-manga-longa",
     name: "Blusa Utsutsu manga longa",

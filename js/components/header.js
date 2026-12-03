@@ -18,7 +18,7 @@ export function renderHeader() {
        `<a href="/${page}.html" class="${document.body.dataset.page === (page === "index" ? "home" : page) ? "active" : ""}">${label}</a>`,
    )
    .join("")}</nav>
- <div class="header-actions"><a href="/shop.html?search=1" aria-label="Pesquisar peças">${icon("search")}</a><a data-account href="/login.html?next=%2Faccount.html" class="account-link" aria-label="Entrar na minha conta">${icon("user")}</a><a href="/favorites.html" class="favorite-nav" aria-label="Favoritos">${icon("heart")}</a><a href="/bag.html" class="bag-link" data-bag aria-label="Sacola com 0 itens">${icon("bag")}<span>0</span></a><button class="menu-toggle" aria-controls="main-nav" aria-expanded="false" aria-label="Abrir menu">☰</button></div></header>`;
+ <div class="header-actions"><a href="/shop.html?search=1" aria-label="Pesquisar peças">${icon("search")}</a><a data-account href="/login.html?next=%2Faccount.html" class="account-link" aria-label="Entrar na minha conta">${icon("user")}</a><a href="/favorites.html" class="favorite-nav" aria-label="Favoritos">${icon("heart")}</a><a href="/bag.html" class="bag-link" data-bag aria-label="Carrinho com 0 itens">${icon("bag")}<span>0</span></a><button class="menu-toggle" aria-controls="main-nav" aria-expanded="false" aria-label="Abrir menu">☰</button></div></header>`;
   const menu = mount.querySelector(".menu-toggle"),
     nav = mount.querySelector(".nav");
   function close() {
@@ -44,7 +44,7 @@ export function renderHeader() {
       bag = mount.querySelector("[data-bag]");
     bag.setAttribute(
       "aria-label",
-      `Sacola com ${count} ${count === 1 ? "item" : "itens"}`,
+      `Carrinho com ${count} ${count === 1 ? "item" : "itens"}`,
     );
     bag.querySelector("span").textContent = count;
     const account = mount.querySelector("[data-account]"),

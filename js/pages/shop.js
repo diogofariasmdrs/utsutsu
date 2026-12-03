@@ -5,7 +5,7 @@ export async function init({ catalogReady, page }) {
   const form = document.querySelector("#shop-filters"),
     results = document.querySelector("#shop-results"),
     count = document.querySelector("#result-count");
-  const categories = ["Todas", "Blusas", "Jaquetas"];
+  const categories = ["Todas", "Blusas", "Jaquetas", "Moletons"];
   function readURL() {
     const p = new URLSearchParams(location.search);
     form.elements.query.value = p.get("q") || "";

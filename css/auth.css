@@ -255,3 +255,80 @@
     min-height: 60vh;
   }
 }
+
+/* Botão do Google, "esqueci a senha" e chamada para criar conta */
+.google-button {
+  gap: 12px;
+  background: #f2eee8;
+  color: #111;
+  border-color: #f2eee8;
+  font-weight: 600;
+  transition:
+    background 0.2s,
+    opacity 0.2s;
+}
+.google-button:hover:not(:disabled) {
+  background: #ffffff;
+}
+.google-button:disabled {
+  opacity: 0.6;
+}
+.google-icon {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+}
+.forgot-link {
+  align-self: flex-end;
+  margin-top: 2px;
+  font-size: 0.8125rem;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.forgot-link:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.auth-links {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-top: 32px;
+  padding-top: 26px;
+  border-top: 1px solid var(--line);
+  font-size: 0.875rem;
+  color: var(--muted);
+  text-align: center;
+}
+.auth-links p {
+  margin: 0;
+}
+.auth-links a {
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: #f2eee866;
+  transition: text-decoration-color 0.2s;
+}
+.auth-links a:hover {
+  text-decoration-color: currentColor;
+}
+.auth-links a.primary {
+  text-decoration: none;
+  width: 100%;
+}
+.auth-form .primary:disabled,
+.auth-form fieldset:disabled .primary {
+  opacity: 0.6;
+}
+.auth-form[aria-busy="true"] .primary {
+  cursor: progress;
+}
+.auth-notice {
+  border-left-color: #f2eee84d;
+  background: #151413;
+}

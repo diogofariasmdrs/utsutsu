@@ -9,7 +9,7 @@ HTML5, CSS3, JavaScript ES6 com módulos e Vite. Supabase JS para autenticação
 - js/components: cabeçalho, rodapé e elementos compartilhados.
 - js/pages: comportamento das páginas.
 - js/services: integração e regras reutilizáveis.
-- js/store: catálogo, sessão, sacola e favoritos.
+- js/store: catálogo, sessão, carrinho e favoritos.
 - js/data: produtos locais e conteúdo editorial.
 - js/animations: animações opcionais.
 - css: estilos organizados por responsabilidade.
@@ -41,9 +41,9 @@ Em banco novo, execute no SQL Editor, nesta ordem: supabase/migrations/001_store
 Configure e-mail e Google conforme docs/AUTH_SETUP.txt. Retorno: /auth-callback.html. Recuperação: /reset-password.html. RLS protege os dados no banco; o bloqueio de páginas apenas orienta a navegação.
 
 ## Funcionalidades e limites
-Home editorial, categorias, busca, filtros, produtos com cor/tamanho/estoque, favoritos e sacola persistentes, cupom demonstrativo e revisão da compra. A página da jaqueta Utsutsu também apresenta uma prancha visual com os detalhes de construção fornecidos pela equipe CAMEMORI. Integração real de login, cadastro, Google, recuperação, conta, pedidos e administração pelo SDK oficial.
+Home editorial, categorias, busca, filtros, produtos com cor/tamanho/estoque, favoritos e carrinho persistentes, cupom demonstrativo e revisão da compra. A página da jaqueta Utsutsu também apresenta uma prancha visual com os detalhes de construção fornecidos pela equipe CAMEMORI. Integração real de login, cadastro, Google, recuperação, conta, pedidos e administração pelo SDK oficial.
 
-Sem configuração, a vitrine usa catálogo local e autenticação fica indisponível, sem simular sucesso. Com configuração, consulta o banco e informa falhas. Sacola e favoritos usam localStorage; o SDK gerencia a sessão separadamente.
+Sem configuração, a vitrine usa catálogo local e autenticação fica indisponível, sem simular sucesso. Com configuração, consulta o banco e informa falhas. Carrinho e favoritos usam localStorage; o SDK gerencia a sessão separadamente.
 
 Checkout demonstrativo: não cobra, não cria pedidos e não reserva estoque. Login real, Google e envio de e-mail ainda exigem configuração e teste no seu Supabase. Próximas etapas: configurar os provedores, revisar fotos/especificações comerciais e integrar pagamento e estoque no servidor.
 

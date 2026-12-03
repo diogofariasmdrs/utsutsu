@@ -6,7 +6,7 @@
 import sharp from "sharp";
 import { mkdir, readdir, writeFile } from "node:fs/promises";
 const folder = "public/assets/products/akane";
-const MIN_AREA = 60; // px: menor que isso é botão/reflexo, não fundo
+const MIN_AREA = 60; // px: menor que isso (e longe da borda) é reflexo, não fundo
 const TARGET = 1600; // px no lado maior das versões publicadas
 await mkdir(`${folder}/clean`, { recursive: true });
 const manifest = {};
@@ -42,8 +42,27 @@ for (const name of await readdir(folder)) {
         }
       }
     }
-    if (comp.length >= MIN_AREA) for (const q of comp) (remove[q] = 1), removed++;
+    let x0 = w, x1 = 0, y0 = h, y1 = 0, touches = false;
+    for (const q of comp) {
+      const x = q % w, y = (q / w) | 0;
+      x0 = Math.min(x0, x), x1 = Math.max(x1, x), y0 = Math.min(y0, y), y1 = Math.max(y1, y);
+      for (const [nx, ny] of [[x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]])
+        if (nx < 0 || ny < 0 || nx >= w || ny >= h || data[(ny * w + nx) * 4 + 3] === 0) touches = true;
+    }
+    // Mancha pequena e compacta no meio da peça é botão/rebite prateado: fica.
+    const compact = x1 - x0 < 26 && y1 - y0 < 26 && !touches;
+    // Lasca clara encostada no fundo (ex.: fio branco na barra) sai mesmo sendo pequena.
+    const sliver = touches && comp.length >= 12;
+    if ((comp.length >= MIN_AREA && !compact) || sliver) for (const q of comp) (remove[q] = 1), removed++;
   }
+  // Nas 2 linhas/colunas da borda da foto, cinza-claro sem cor é resto do fundo (ex.: fio na barra).
+  for (let y = 0; y < h; y++)
+    for (let x = 0; x < w; x++) {
+      if (x > 1 && y > 1 && x < w - 2 && y < h - 2) continue;
+      const i = (y * w + x) * 4;
+      const max = Math.max(data[i], data[i + 1], data[i + 2]), min = Math.min(data[i], data[i + 1], data[i + 2]);
+      if (data[i + 3] && (data[i] + data[i + 1] + data[i + 2]) / 3 > 90 && max - min < 30) remove[y * w + x] = 1;
+    }
   // Remove a área de fundo e uma franja de 2 px clara ao redor dela (antialias do branco).
   for (let p = 0; p < w * h; p++) {
     if (!remove[p]) continue;

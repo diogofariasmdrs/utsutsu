@@ -45,15 +45,22 @@ export async function init({ sessionReady, page }) {
     location.replace(next);
     return;
   }
+  // Sem Supabase configurado a tela continua completa e utilizável; só ao enviar
+  // aparece uma mensagem curta (nada é simulado como sucesso).
   const unavailable = !sessionState.configured,
-    invalidReset = mode === "reset" && !sessionState.session;
-  const blocked = unavailable || invalidReset;
-  status.textContent = unavailable
-    ? AUTH_UNAVAILABLE
-    : invalidReset
-      ? sessionState.error ||
-        "Este link não é válido ou expirou. Solicite outro e-mail de recuperação."
-      : "";
+    invalidReset = mode === "reset" && !sessionState.session && !unavailable;
+  const blocked = invalidReset;
+  const offlineMessage = {
+    login: "Não conseguimos entrar agora. Tente novamente em alguns minutos.",
+    register: "Não conseguimos criar sua conta agora. Tente novamente em alguns minutos.",
+    recover: "Não conseguimos enviar o link agora. Tente novamente em alguns minutos.",
+    reset: "Não conseguimos atualizar a senha agora. Tente novamente em alguns minutos.",
+  }[mode];
+  const waitOffline = () => new Promise((resolve) => setTimeout(resolve, 700));
+  status.textContent = invalidReset
+    ? sessionState.error ||
+      "Este link não é válido ou expirou. Solicite outro e-mail de recuperação."
+    : "";
   let busy = false,
     complete = false;
   function lock() {
@@ -103,6 +110,13 @@ export async function init({ sessionReady, page }) {
     busy = true;
     lock();
     status.textContent = "";
+    if (unavailable) {
+      await waitOffline();
+      status.textContent = offlineMessage;
+      busy = false;
+      lock();
+      return;
+    }
     try {
       if (mode === "login") {
         await authService.login(values);
@@ -149,6 +163,13 @@ export async function init({ sessionReady, page }) {
     busy = true;
     lock();
     status.textContent = "";
+    if (unavailable) {
+      await waitOffline();
+      status.textContent = "Não conseguimos abrir o Google agora. Tente novamente em alguns minutos.";
+      busy = false;
+      lock();
+      return;
+    }
     try {
       await authService.google(next);
     } catch (error) {
